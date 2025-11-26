@@ -1,0 +1,84 @@
+# Approach type: "batch_xml" or "individual_xml"
+approach: "batch_xml"
+
+videos_dir: "/data/CloudKit_2207_videos_preprocessed/"
+
+annotations:
+  batch_xml_path: "data/batch1_annotations.xml"
+  individual_xml_dir: "data/api2"
+
+output:
+  output_dir: "/data/2dpose_training/results/100_vid__dataset"
+  train_split: 0.8
+  val_split: 0.2
+
+processing:
+  extract_frames: true
+  frame_format: "png"
+  quality: 100
+
+# Training configuration 
+training:
+  # model: "yolo11x-pose.pt"
+  model: "yolo11x-pose.pt"
+  data: "golf_pose29.yaml"
+  epochs: 100
+  imgsz: 640
+  batch: 48
+  device: "0"
+  patience: 10
+  save_period: 1
+  workers: 8
+  val: true
+  project: "/data/2dpose_training/results"
+  # name: "yolo11x_golf"
+  name: "yolo11x_golf"
+  exist_ok: true
+  pretrained: true
+  optimizer: "auto"
+  verbose: true
+  seed: 42
+  deterministic: true
+  single_cls: true
+  cos_lr: true
+  close_mosaic: 10
+  resume: false
+  amp: true
+  fraction: 1.0
+  profile: false
+  freeze: null
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.1
+  box: 7.5
+  cls: 0.5
+  dfl: 1.5
+  pose: 12.0
+  kobj: 2.0
+  label_smoothing: 0.0
+  nbs: 32
+  overlap_mask: true
+  mask_ratio: 4
+  dropout: 0.0
+
+
+
+# Augmentation settings
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0 
